@@ -78,7 +78,8 @@ test.describe('a visitor signed in to nothing', () => {
 
     const invitation = page.locator('.aic-invite');
     await expect(invitation).toContainText('Keep the conversation going');
-    await expect(invitation.locator('button, a').first()).toHaveText('Continue with TensorPass5 free answers a week');
+    await expect(invitation.locator('button, a').first())
+      .toHaveText('Continue with TensorPassFree answers when available');
     await expect(invitation.getByRole('button', { name: 'Continue with OpenRouter' })).toBeVisible();
     await shot(page, 'invitation');
 
